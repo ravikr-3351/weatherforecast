@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Geolocation Test</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    button { padding: 10px 20px; margin: 10px; }
+    #result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>Geolocation Test</h1>
+  <p>Protocol: <span id="protocol"></span></p>
+  <p>Hostname: <span id="hostname"></span></p>
+  <p>Geolocation supported: <span id="supported"></span></p>
+
+  <button onclick="testGeolocation()">Test Geolocation</button>
+  <button onclick="clearResult()">Clear</button>
+
+  <div id="result"></div>
+
+  <script>
+    document.getElementById('protocol').textContent = location.protocol;
+    document.getElementById('hostname').textContent = location.hostname;
+    document.getElementById('supported').textContent = !!navigator.geolocation;
+
+    function testGeolocation() {
+      document.getElementById('result').innerHTML = 'Testing geolocation...';
+
+      if (!navigator.geolocation) {
+        document.getElementById('result').innerHTML = 'Geolocation not supported';
+        return;
+      }
+
+      const options = {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 300000
+      };
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          document.getElementById('result').innerHTML =
+            'SUCCESS!<br>' +
+            'Latitude: ' + position.coords.latitude + '<br>' +
+            'Longitude: ' + position.coords.longitude + '<br>' +
+            'Accuracy: ' + position.coords.accuracy + ' meters';
+        },
+        (error) => {
+          let message = 'ERROR: ';
+          switch(error.code) {
+            case error.PERMISSION_DENIED:
+              message += 'Permission denied';
+              break;
+            case error.POSITION_UNAVAILABLE:
+              message += 'Position unavailable';
+              break;
+            case error.TIMEOUT:
+              message += 'Timeout';
+              break;
+            default:
+              message += 'Unknown error';
+              break;
+          }
+          document.getElementById('result').innerHTML = message;
+        },
+        options
+      );
+    }
+
+    function clearResult() {
+      document.getElementById('result').innerHTML = '';
+    }
+  </script>
+</body>
+</html>

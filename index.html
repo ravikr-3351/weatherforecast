@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Weather</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1> Ravi...Weather Forecast System</h1>
+
+    <div class="unit-toggle">
+      <button onclick="setUnits('metric')" id="celsiusBtn" class="unit-btn active">°C</button>
+      <button onclick="setUnits('imperial')" id="fahrenheitBtn" class="unit-btn">°F</button>
+      <button onclick="toggleDarkMode()" id="darkModeBtn" class="unit-btn">🌙</button>
+    </div>
+
+    <div class="tab-buttons">
+      <button onclick="showCurrentWeather()" id="currentBtn" class="tab-btn active">Current Weather</button>
+      <button onclick="showForecast()" id="forecastBtn" class="tab-btn">5-Day Forecast</button>
+      <button onclick="showFavorites()" id="favoritesBtn" class="tab-btn">⭐ Favorites</button>
+    </div>
+
+    <button onclick="getWeather()" class="location-btn">📍 Use My Location</button><br><br>
+
+    <input type="text" id="city" placeholder="Or enter city name">
+    <button onclick="getWeatherByCity()" class="search-btn">🔍 Check Weather</button>
+
+    <div id="result"></div>
+    <div id="forecast" style="display: none;"></div>
+
+    <footer>
+      <p>Weather data provided by OpenWeatherMap</p>
+      <div>
+        <a href="geolocation-test.html">🔧 Debug Tools</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
